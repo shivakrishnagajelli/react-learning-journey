@@ -1,21 +1,26 @@
-import { useState } from "react";
 
+import { useState, useEffect } from "react";
 
 function App() {
-  const [showPassword,setShowPassword]=useState(false)
-  function ShowHide(){
-    setShowPassword(!showPassword);
-  }
-  return(
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSeconds(previousSeconds => previousSeconds + 1);
+    }, 1000);
+
+    // Cleanup function
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  return (
     <div>
-      <h1>show/hide</h1>
-      <input type={showPassword?"text":"password"}/>
-      <button onClick={ShowHide}>{showPassword?"hide":"show"}</button>
+      <h1>React Timer</h1>
+      <h2>{seconds} seconds</h2>
     </div>
-  )
+  );
 }
-
-
-
 
 export default App;
